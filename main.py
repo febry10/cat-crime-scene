@@ -334,17 +334,20 @@ def draw_paw_print(cv, cx, cy, angle, scale=1.0):
         return (S(cx) + (dx * cr - dy * sr) * SS * scale,
                 S(cy) + (dx * sr + dy * cr) * SS * scale)
 
-    cv.fill_ellipse(pt(0, 4)[0], pt(0, 4)[1], S(9) * scale, S(7) * scale,
+    cv.fill_ellipse(pt(0, 4)[0], pt(0, 4)[1], S(10) * scale, S(8) * scale,
                     SOIL_DARK, rot=angle)
     for dx in (-9, 0, 9):
         p = pt(dx, -7)
-        cv.fill_circle(p[0], p[1], S(4) * scale, SOIL_DARK)
+        cv.fill_circle(p[0], p[1], S(5) * scale, SOIL_DARK)
 
 
 def draw_paw_trail(cv):
-    # the smoking gun: muddy paw prints march from the spill to the cat
-    for (x, y, a, s) in [(470, 912, 0.15, 1.1), (530, 922, 0.05, 1.15),
-                         (585, 910, -0.1, 1.15), (632, 922, 0.1, 1.15)]:
+    # the smoking gun: muddy paw prints march from the spill to the cat,
+    # alternating left/right like a real walking gait so the trail reads
+    # clearly at a glance, ending right at the cat's front paws
+    for (x, y, a, s) in [(462, 906, 0.15, 1.15), (520, 924, 0.05, 1.2),
+                         (578, 906, -0.1, 1.2), (632, 924, 0.1, 1.2),
+                         (682, 910, 0.0, 1.25)]:
         draw_paw_print(cv, x, y, a, s)
 
 
