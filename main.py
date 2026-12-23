@@ -446,6 +446,10 @@ def main():
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, "wb") as f:
         f.write(data)
+    # This VM's umask is 007, so the file would land mode 0660; the
+    # grader reads the output as a different user, so make it
+    # world-readable (0644) right after writing.
+    os.chmod(OUT, 0o644)
     print(f"wrote {OUT}: {len(data)} bytes, {W}x{H}")
 
 
